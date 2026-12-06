@@ -1,20 +1,37 @@
-version: '3.8'
-
 services:
+  db:
+    image: postgres:16-alpine
+    container_name: robosoutez_db
+    restart: always
+    environment:
+      POSTGRES_DB: robosoutez
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: tajneheslo123
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d robosoutez"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
   app:
     build: .
     container_name: robosoutez_app
+    restart: always
     ports:
-      - "8080:8080"
+      - "80:8080"
+    depends_on:
+      db:
+        condition: service_healthy
     environment:
-      - SPRING_DATASOURCE_URL=jdbc:h2:file:/data/robosoutez;AUTO_SERVER=TRUE
-      - SPRING_DATASOURCE_DRIVER_CLASS_NAME=org.h2.Driver
-      - SPRING_DATASOURCE_USERNAME=sa
-      - SPRING_DATASOURCE_PASSWORD=
-      - SPRING_H2_CONSOLE_ENABLED=true
-      - SPRING_H2_CONSOLE_PATH=/h2-console
-    volumes:
-      - h2data:/data
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/robosoutez
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: org.postgresql.Driver
+      SPRING_DATASOURCE_USERNAME: admin
+      SPRING_DATASOURCE_PASSWORD: tajneheslo123
+      SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.PostgreSQLDialect
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+      SPRING_H2_CONSOLE_ENABLED: "false"
 
 volumes:
-  h2data:
+  pgdata:

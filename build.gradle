@@ -39,6 +39,7 @@ dependencies {
 
 	// H2 databáze pro lokální vývoj a testování
 	runtimeOnly 'com.h2database:h2'
+	runtimeOnly 'org.postgresql:postgresql'
 
 	// Apache POI pro export do Excelu (.xlsx)
 	implementation 'org.apache.poi:poi:5.2.5'

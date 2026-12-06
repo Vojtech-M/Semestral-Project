@@ -35,7 +35,7 @@ function teamCardHtml(i: number): string {
 
     const members = [1, 2, 3].map(n => `
         <div class="member-row">
-            <input type="text" class="member-name" placeholder="Člen ${n}" required>
+            <input type="text" class="member-name" placeholder="Člen ${n}">
             <select class="shirt-select">${shirtOptions}</select>
         </div>`).join('');
 

@@ -19,8 +19,6 @@ services:
     build: .
     container_name: robosoutez_app
     restart: always
-    ports:
-      - "80:8080"
     depends_on:
       db:
         condition: service_healthy
@@ -32,6 +30,23 @@ services:
       SPRING_JPA_DATABASE_PLATFORM: org.hibernate.dialect.PostgreSQLDialect
       SPRING_JPA_HIBERNATE_DDL_AUTO: update
       SPRING_H2_CONSOLE_ENABLED: "false"
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: robosoutez_caddy
+    restart: always
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - app
 
 volumes:
   pgdata:
+  caddy_data:
+  caddy_config:
